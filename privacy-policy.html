@@ -136,8 +136,9 @@
     <strong>應用程式名稱：</strong>酒飲大丈夫（Alcohol Guardian）<br>
     <strong>開發者：</strong>APIA International Business Co., Ltd.（雅陛亞國際商務有限公司）<br>
     <strong>套件識別碼：</strong>com.asswinho.alchoSafe<br>
-    <strong>適用版本：</strong>1.1.12 以後<br>
-    <strong>最後更新日期：</strong>2026 年 12 月 10 日<br>
+    <strong>適用版本：</strong>1.2.0（versionCode 38）以後<br>
+    <strong>舊版政策：</strong><a href="./privacy-policy-v1.1.12.html">適用 1.1.12（versionCode 37）之舊版隱私權政策</a><br>
+    <strong>最後更新日期：</strong>2026 年 12 月 15 日<br>
     <strong>聯絡信箱：</strong>info@apia-business.com
   </div>
 
@@ -149,8 +150,7 @@
     <strong>📌 重點摘要：</strong>
     <ul>
       <li>本 App <strong>不需要註冊帳號</strong>，也<strong>沒有任何後端伺服器或資料庫</strong>。</li>
-      <li>本 App 主要在您的裝置上處理及儲存資料，本公司不設置用於接收這些個人資料的後端伺服器，也不出售您的個人資料。</li>
-      <li>如第四節所述，本 App 會將緊急聯絡人的電話號碼及預填的通知內容交給您手機上的簡訊 App，以協助您通知緊急聯絡人。是否傳送簡訊由您自行決定，本 App 不會自動發送簡訊。其他系統資料處理情形請參閱第五節及第八節。</li>
+      <li>本 App 處理的資料儲存在您的裝置上。本 App 沒有任何伺服器，不會將這些資料上傳給本公司或開發者，也不會出售這些資料。當您使用簡訊或撥號功能時，相關內容由您手機的簡訊、電話服務處理；若您開啟手機的系統備份或連線智慧手錶，部分資料可能依您的手機設定，由 Google 或相關裝置服務處理（見第五節、第八節）。</li>
       <li>本 App <strong>不含廣告</strong>，也<strong>不使用任何分析或追蹤工具</strong>。</li>
       <li>位置資訊<strong>僅在您開啟並使用本 App 時</strong>取得，<strong>不會在背景收集</strong>。</li>
     </ul>
@@ -165,18 +165,18 @@
       <th>儲存方式</th>
     </tr>
     <tr>
-      <td>安全住所座標</td>
-      <td>在設定頁按下「使用當前 GPS 位置」時取得一次，作為判斷您是否已回到安全區域的基準點。</td>
+      <td>安全住所（座標與選填地址）</td>
+      <td>在設定頁按下「使用當前 GPS 位置」時取得一次，作為判斷您是否已回到安全區域的基準點。您也可以另外手動輸入地址文字，與座標一起儲存。</td>
       <td>裝置本機加密儲存</td>
     </tr>
     <tr>
       <td>目前位置</td>
-      <td>飲酒監控期間，當本 App 開啟於畫面上時，用於計算您與安全住所的距離，判斷是否已返回安全區域。</td>
+      <td>飲酒監控期間，當本 App 開啟於畫面上時，持續取得位置，以計算您與安全住所的距離。在安全住所正常停止監控前，會再取得一次精確位置；這次定位必須是剛取得、精度在 50 公尺以內的結果，而且與安全住所相距 50 公尺以內，才能停止監控。不符合條件時，無法用這個方式停止監控。「離家結束監控」的申請資格與確認流程不依賴目前位置。</td>
       <td>僅於記憶體中即時計算，<strong>不記錄、不保存軌跡</strong></td>
     </tr>
     <tr>
       <td>緊急聯絡人（姓名、電話）</td>
-      <td>由您手動輸入，用於在警報無法解除時，協助您開啟簡訊或撥號給該聯絡人。</td>
+      <td>由您手動輸入，用於第四節所述的情況，協助您開啟簡訊或撥號給該聯絡人。</td>
       <td>裝置本機加密儲存（Android Keystore）</td>
     </tr>
     <tr>
@@ -186,12 +186,17 @@
     </tr>
     <tr>
       <td>飲酒監控狀態</td>
-      <td>監控開始時間、下一次警報時間、由本 App 隨機產生的解鎖密碼等，用於排程及解除警報。</td>
-      <td>裝置本機儲存，監控結束時清除</td>
+      <td>監控開始時間、警報時間、由本 App 隨機產生的解鎖密碼等，用於排程及解除警報。另外會保存一份開機恢復資料（警報時間、解鎖密碼、警報標題與內文、監控開始時間等），用於裝置重新開機後嘗試恢復警報排程。</td>
+      <td>裝置本機儲存。開機恢復資料存在本 App 私有、不納入備份的儲存空間，未另行加密。正常結束監控時，本 App 會嘗試清除上述資料；警報觸發並以相符的解鎖密碼解除後，或重新開機時判定已逾期，也會嘗試刪除開機恢復資料；排定新的警報時，可能重新保存一份。若刪除或寫入因系統錯誤沒有完成，資料可能仍留在裝置上；您可以透過清除 App 資料或解除安裝來刪除。</td>
+    </tr>
+    <tr>
+      <td>離家結束申請</td>
+      <td>您申請「離家結束監控」時，記錄申請時間、對應的監控開始時間，以及必要的申請狀態，用來計算冷卻時間與確認時段。確認碼不寫入這筆紀錄。</td>
+      <td>裝置本機儲存。結束監控、取消申請、重新開始監控或申請逾期時，本 App 會嘗試清除這筆紀錄；逾期的申請會在 App 執行中的檢查時，或下次開啟 App 時嘗試清除。若取消時清除未成功，會嘗試改存一筆不含時間的「已取消」標記，之後檢查時再嘗試清除。</td>
     </tr>
     <tr>
       <td>App 設定</td>
-      <td>如低調模式、首次使用說明是否已讀等。</td>
+      <td>如低調模式、首次使用說明是否已讀，以及是否同意自動開啟簡訊草稿（包含同意狀態、同意文字版本及設定時間）等。</td>
       <td>裝置本機儲存</td>
     </tr>
   </table>
@@ -199,16 +204,25 @@
 
   <h2>三、位置資訊</h2>
   <ul>
-    <li>本 App 僅要求「使用 App 時」的前景位置權限，<strong>未申請背景位置權限</strong>（<code>ACCESS_BACKGROUND_LOCATION</code>）。</li>
-    <li>位置資訊僅用於：設定安全住所、計算與安全住所的距離、判斷是否已返回安全區域。</li>
-    <li>位置資訊<strong>不會</strong>上傳至任何伺服器，也<strong>不會</strong>用於廣告、行為分析或提供給第三方。</li>
+    <li>本 App 僅要求「使用 App 時」的前景位置權限，未申請背景位置權限（<code>ACCESS_BACKGROUND_LOCATION</code>）。在 Android 上，開始監控前和正常停止監控前，都會確認您已允許「精確位置」；如果沒有允許，就無法開始監控，也無法用位置確認的方式停止監控。</li>
+    <li>位置資訊僅用於：設定安全住所、監控期間計算與安全住所的距離，以及在正常停止監控前確認您位於安全住所附近。</li>
+    <li>本 App 不會將位置資訊上傳至任何伺服器，也不會用於廣告、行為分析或提供給第三方；緊急簡訊的預填內容也不包含位置。</li>
     <li>本 App 在首次要求位置權限前，會先顯示說明畫面告知上述用途，您同意後系統才會詢問權限。您可隨時在手機設定中撤回。</li>
   </ul>
 
   <h2>四、緊急簡訊與撥號</h2>
   <p>
-    當警報連續多次無法解除時，本 App 會<strong>開啟您手機內建的簡訊 App</strong>，並預先填入給緊急聯絡人的通知內容。
-    預填內容<strong>僅包含固定的提醒文字、時間及警報次數</strong>，<strong>不包含您的位置或姓名</strong>。
+    在您已設定緊急聯絡人、而且裝置支援簡訊的前提下，本 App 會在下列情況嘗試開啟手機內建的簡訊 App，並預先填好給緊急聯絡人的簡訊草稿：<br>
+    (1) 停止監控密碼連續輸錯多次時：如果您事先在 App 內同意「自動開啟簡訊草稿」，App 會在倒數結束時嘗試開啟草稿（倒數期間可以取消）；沒有同意的話，會改為顯示「通知緊急聯絡人」按鈕，由您按下後才嘗試開啟。<br>
+    您可以在設定頁撤回或重新同意。刪除緊急聯絡人時，App 也會停用自動開啟功能並嘗試清除或取消原有的同意紀錄。若撤回或取消同意的設定未能成功保存，App 會提供相關提示及重試方式。<br>
+    (2) 警報解鎖密碼連續輸錯多次後，您按下「通知緊急聯絡人」按鈕；(3) 您在設定頁使用「發送測試簡訊」功能。
+  </p>
+  <p>
+    草稿的收件人是您設定的緊急聯絡人電話，內容依情況為：<br>
+    ・情況 (1)：固定的警報標題、「密碼連續錯誤」提醒、時間（時：分）、已觸發警報次數。<br>
+    ・情況 (2)：固定的通知文字（說明這是 App 的通知、手機主人可能已飲酒過量、請回撥這支號碼確認安全）、時間（時：分）。<br>
+    ・情況 (3)：固定的測試文字、日期時間、已觸發警報次數。<br>
+    草稿不包含您的位置或姓名。這些文字是固定範本，不代表本 App 能判斷您實際的飲酒量或清醒程度。
   </p>
   <div class="highlight">
     <strong>📌 特別聲明：</strong>本 App <strong>不申請、不使用</strong> <code>SEND_SMS</code> 權限，<strong>不會自動發送任何簡訊</strong>。
@@ -239,7 +253,7 @@
     </tr>
     <tr>
       <td><code>SCHEDULE_<wbr>EXACT_<wbr>ALARM</code></td>
-      <td>讓定時警報準時響起。</td>
+      <td>在排定的時間觸發警報；實際響起的時間仍可能受系統狀態影響。</td>
     </tr>
     <tr>
       <td><code>USE_<wbr>FULL_<wbr>SCREEN_<wbr>INTENT</code><br><code>TURN_<wbr>SCREEN_<wbr>ON</code><br><code>DISABLE_<wbr>KEYGUARD</code></td>
@@ -255,7 +269,7 @@
     </tr>
     <tr>
       <td><code>RECEIVE_<wbr>BOOT_<wbr>COMPLETED</code></td>
-      <td>供通知元件於裝置重新開機後維持通知功能。本 App 目前<strong>不會</strong>在重新開機後自動恢復監控，重新開機後請重新開啟 App。</td>
+      <td>供通知元件於裝置重新開機後維持通知功能。此外，若重新開機時飲酒監控仍在有效期間內，且系統允許精確鬧鐘等條件成立，本 App 會嘗試依裝置上保存的開機恢復資料重新排定警報（原定時間已過的警報，會嘗試安排在稍後補響）。這個過程不會開啟 App 畫面、不會啟動常駐服務，也不會取得位置，而且不保證一定成功。若重新開機時已超過監控有效期間（自監控開始起 12 小時），本 App 不會依這份資料恢復警報，並會嘗試刪除這份資料。重新開機後，請開啟 App 確認監控狀態。</td>
     </tr>
     <tr>
       <td><code>INTERNET</code><br><code>ACCESS_<wbr>NETWORK_<wbr>STATE</code></td>
@@ -286,7 +300,7 @@
 
   <h2>八、Android 系統備份</h2>
   <p>
-    緊急聯絡人等加密資料<strong>不會</strong>包含在 Android 系統備份中。
+    本 App 的 Android 系統備份與裝置間轉移設定，只納入偏好設定檔（SharedPreferences），並排除其中的加密儲存區（SecureStore）、警報排程狀態檔和緊急聯絡人設定檔；開機恢復資料存在不納入備份的儲存空間。
     若您在手機上開啟了 Google 備份功能，本 App 的部分一般設定可能會依您手機的備份設定，保存於<strong>您自己的 Google 帳戶</strong>中；
     本公司無法存取這些備份。您可在手機的「設定 &gt; 系統 &gt; 備份」中管理此功能。
   </p>
@@ -326,14 +340,13 @@
   <h2>1. Overview</h2>
   <p>
     This Privacy Policy explains what data "Alcohol Guardian" (酒飲大丈夫, the "App"), developed by APIA International Business Co., Ltd.,
-    processes on your device, why, and how you can delete it. Last updated: December 10, 2026. Applies to version 1.1.12 and later.
+    processes on your device, why, and how you can delete it. Last updated: December 15, 2026. Applies to version 1.2.0 (versionCode 38) and later. Previous version (1.1.12, versionCode 37): <a href="./privacy-policy-v1.1.12.html">previous Privacy Policy</a>.
   </p>
   <div class="highlight">
     <strong>Summary:</strong>
     <ul>
       <li>No account is required. The App has <strong>no backend server or database</strong>.</li>
-      <li>The App primarily processes and stores data on your device. We do not operate a backend server to receive this personal data, nor do we sell your personal data.</li>
-      <li>As described in Section 4, the App passes your emergency contact's phone number and pre-filled notification text to the messaging app on your phone to help you notify your emergency contact. You decide whether to send the message. The App does not automatically send SMS messages. For other system-level data handling, please refer to Sections 5 and 8.</li>
+      <li>Data the App handles is stored on your device. The App has no server; it does not upload this data to us or the developer, and does not sell it. When you use the SMS or call features, the content is handled by your phone's messaging or telephone services; if you enable system backup or connect a smartwatch, some data may be handled by Google or the related device services according to your device settings (see Sections 5 and 8).</li>
       <li>The App contains <strong>no ads</strong> and <strong>no analytics or tracking tools</strong>.</li>
       <li>Location is accessed <strong>only while you are using the App</strong> and is <strong>never collected in the background</strong>.</li>
     </ul>
@@ -341,26 +354,33 @@
 
   <h2>2. Data Processed on Your Device</h2>
   <ul>
-    <li><strong>Safe-home coordinates:</strong> captured once when you tap "Use current GPS location" in Settings; stored encrypted on the device.</li>
-    <li><strong>Current location:</strong> while monitoring and while the App is open on screen, used in memory to calculate your distance from the safe home. No location history is recorded.</li>
-    <li><strong>Emergency contact (name, phone number):</strong> entered by you; stored encrypted on the device (Android Keystore); used only to open your SMS or phone app when an alarm cannot be dismissed.</li>
+    <li><strong>Safe home (coordinates and optional address):</strong> coordinates are captured once when you tap "Use current GPS location" in Settings. You may also enter an address manually, which is stored together with the coordinates. Stored encrypted on the device.</li>
+    <li><strong>Current location:</strong> while monitoring and while the App is open on screen, used in memory to continuously calculate your distance from the safe home. Before monitoring is stopped normally at the safe home, the App obtains your precise location once more; the fix must be recent, accurate to within 50 meters, and within 50 meters of the safe home for monitoring to be stopped. If these conditions are not met, monitoring cannot be stopped this way. Eligibility and confirmation for the leave-home exit do not depend on your current location. No location history is recorded.</li>
+    <li><strong>Emergency contact (name, phone number):</strong> entered by you; stored encrypted on the device (Android Keystore); used only to open your SMS or phone app in the situations described in Section 4.</li>
     <li><strong>Voice recording (optional):</strong> recorded by you and played during alarms; stored in the App's private storage and deletable at any time.</li>
-    <li><strong>Monitoring state and settings:</strong> session start time, alarm schedule, randomly generated unlock codes, and App preferences; stored locally.</li>
+    <li><strong>Monitoring state and settings:</strong> session start time, alarm times, randomly generated unlock codes, and App preferences (such as low-profile mode, whether the introduction has been read, and whether you have agreed to automatically open SMS drafts, including the consent status, consent text version, and the time the preference was recorded); stored locally. The App also keeps boot-recovery data (alarm time, unlock code, alarm title and text, session start time, etc.) to attempt to restore the alarm schedule after a device restart. This data is stored without additional encryption in the App's private storage, which is excluded from backup. When monitoring is ended normally, the App attempts to clear this data; it also attempts to delete the boot-recovery data after a triggered alarm is dismissed with the matching unlock code, or when the data is found to have expired at restart, and may save it again when a new alarm is scheduled. If a deletion or write does not complete because of a system error, data may remain on the device; you can remove it by clearing the App's data or uninstalling the App.</li>
+    <li><strong>Leave-home exit request:</strong> when you request to end monitoring away from home, the App records the request time, the matching session start time, and necessary request status, to calculate the cooldown and confirmation window. The confirmation code is not written to this record. Stored locally. The App attempts to clear this record when monitoring ends, the request is cancelled, a new session starts, or the request expires; an expired request is cleared, on a best-effort basis, at a check while the App is running or the next time the App is opened. If clearing does not succeed on cancellation, the App attempts to save a "cancelled" marker without timestamps instead, and attempts to clear it at a later check.</li>
   </ul>
   <p>The App does not access your contacts, messages, call logs, photos, accounts, or device identifiers.</p>
 
   <h2>3. Location</h2>
   <p>
-    The App requests foreground ("while using the app") location permission only and does <strong>not</strong> request
-    <code>ACCESS_BACKGROUND_LOCATION</code>. Location is used solely to set your safe home and to determine whether you have returned to it.
-    It is never uploaded, used for advertising, or shared. A disclosure screen explaining this is shown before the permission request,
-    and you can revoke the permission at any time in system settings.
+    The App requests foreground ("while using the app") location permission only and does not request <code>ACCESS_BACKGROUND_LOCATION</code>. On Android, the App checks that precise location is allowed both before monitoring starts and before a normal stop; without it, monitoring cannot be started, and cannot be stopped through location confirmation. Location is used solely to set your safe home, to calculate your distance from it during monitoring, and to confirm you are near it before a normal stop. The App does not upload it, use it for advertising, or share it, and emergency SMS drafts do not include it. A disclosure screen explaining this is shown before the permission request, and you can revoke the permission at any time in system settings.
   </p>
 
   <h2>4. Emergency SMS and Calls</h2>
   <p>
-    If an alarm repeatedly cannot be dismissed, the App opens your device's built-in SMS app with a pre-filled message to your emergency contact.
-    The message contains only fixed reminder text, the time, and the alarm count; it does <strong>not</strong> include your location or name.
+    If you have set an emergency contact and your device supports SMS, the App attempts to open your device's built-in SMS app with a pre-filled draft to your emergency contact in the following situations:<br>
+    (1) When the stop-monitoring password is entered incorrectly several times in a row: if you have agreed in the App to "automatically open an SMS draft," the App attempts to open the draft when a countdown ends (you can cancel during the countdown). If you have not agreed, the App instead displays a "Notify emergency contact" button and attempts to open the draft only after you tap it.<br>
+    You can withdraw or give your consent again in Settings. When you delete the emergency contact, the App also disables the automatic opening feature and attempts to clear or revoke the existing consent record. If the withdrawal or revocation cannot be saved successfully, the App provides a corresponding notice and a way to retry.<br>
+    (2) when you tap "Notify emergency contact" after the alarm unlock code is entered incorrectly several times in a row; (3) when you use "Send test SMS" in Settings.
+  </p>
+  <p>
+    The draft is addressed to your emergency contact's phone number. Its content depends on the situation:<br>
+    - In (1): a fixed alarm heading, a notice that the password was entered incorrectly, the time (hour:minute), and the alarm count.<br>
+    - In (2): fixed notice text (stating that it is a notification from the App, that the phone's owner may have had too much to drink, and asking the contact to call back), and the time (hour:minute).<br>
+    - In (3): fixed test text, the date and time, and the alarm count.<br>
+    The draft does not include your location or name. The template does not mean the App can determine how much you have drunk or how sober you are.
     The App does <strong>not</strong> use the <code>SEND_SMS</code> permission and never sends messages automatically; you decide whether to send.
     The call function only opens your phone's dialer.
   </p>
@@ -375,11 +395,11 @@
   <ul>
     <li><code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>: foreground location, as described above.</li>
     <li><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code>: keep the monitoring notification and alarm service running.</li>
-    <li><code>SCHEDULE_EXACT_ALARM</code>: fire alarms on time.</li>
+    <li><code>SCHEDULE_EXACT_ALARM</code>: trigger alarms at their scheduled times; actual timing may still be affected by the system.</li>
     <li><code>USE_FULL_SCREEN_INTENT</code>, <code>TURN_SCREEN_ON</code>, <code>DISABLE_KEYGUARD</code>: show the full-screen alarm when the device is locked.</li>
     <li><code>POST_NOTIFICATIONS</code>, <code>VIBRATE</code>, <code>WAKE_LOCK</code>: alarm notifications and vibration.</li>
     <li><code>RECORD_AUDIO</code>, <code>MODIFY_AUDIO_SETTINGS</code>: record your optional voice message (only when you tap record) and control alarm playback.</li>
-    <li><code>RECEIVE_BOOT_COMPLETED</code>: used by the notification component after a reboot. The App currently does <strong>not</strong> resume monitoring automatically after a reboot.</li>
+    <li><code>RECEIVE_BOOT_COMPLETED</code>: used by the notification component after a reboot. In addition, if monitoring is still within its valid period at restart and conditions such as the system allowing exact alarms are met, the App attempts to reschedule alarms from boot-recovery data saved on the device (for an alarm whose time has already passed, the App attempts to schedule a catch-up alarm shortly afterward). This does not open the App, start its foreground service, or access location, and it is not guaranteed to succeed. If the valid period (12 hours from the start of monitoring) has already passed at restart, the App does not restore alarms from this data and attempts to delete it. Please open the App after a restart to check the monitoring status.</li>
     <li><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>: required by the development framework and components. The App itself does not transmit your personal data.</li>
     <li>Other permissions (launcher badge permissions, <code>ACCESS_NOTIFICATION_POLICY</code>, <code>com.google.android.c2dm.permission.RECEIVE</code>, <code>BIND_GET_INSTALL_REFERRER_SERVICE</code>, etc.) are declared automatically by integrated third-party components and are not used by the App to collect or transmit personal data.</li>
   </ul>
@@ -396,7 +416,7 @@
 
   <h2>8. Android Backup</h2>
   <p>
-    Encrypted data such as your emergency contact is excluded from Android system backup. If Google backup is enabled on your device,
+    The App's Android backup and device-transfer rules include only preference files (SharedPreferences), excluding its encrypted storage (SecureStore), the alarm-scheduling state file, and the emergency-contact preference file; boot-recovery data is kept in storage that is not backed up. If Google backup is enabled on your device,
     some general App settings may be saved to <strong>your own Google account</strong> according to your device's backup settings. We cannot access these backups.
   </p>
 
